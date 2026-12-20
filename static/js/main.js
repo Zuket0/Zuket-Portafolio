@@ -68,45 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// FILTRADO DE PROYECTOS
-document.addEventListener('DOMContentLoaded', () => {
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectItems = document.querySelectorAll('.project-item');
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter');
-
-            projectItems.forEach(item => {
-                const itemCategory = item.getAttribute('data-category');
-                if (filterValue !== 'todos' && !itemCategory.includes(filterValue)) {
-                    item.classList.add('fade-out');
-                }
-            });
-
-            setTimeout(() => {
-                projectItems.forEach(item => {
-                    const itemCategory = item.getAttribute('data-category');
-                    
-                    if (filterValue === 'todos' || itemCategory.includes(filterValue)) {
-                        item.classList.remove('hide');
-                        
-                        setTimeout(() => {
-                            item.classList.remove('fade-out');
-                        }, 50);
-                    } else {
-                        item.classList.add('hide');
-                    }
-                });
-            }, 100); 
-        });
-    });
-});
-
-
 // INFINITE SKILLS SLIDER
 document.addEventListener('DOMContentLoaded', () => {
     const slider = document.querySelector('.skills-slider');
@@ -279,19 +240,13 @@ window.changeImage = function(imageId, newSrc, thumbnailElement) {
     }
 };
 /* ==========================================================================
-   RENDERIZADO DINAMICO DE PROYECTOS (SUPABASE)
+   RENDERIZADO DE PROYECTOS LOCALES
    ========================================================================== */
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
     const projectContainer = document.getElementById('project-container');
     const modalsContainer = document.getElementById('modals-container');
-    const loadingEl = document.getElementById('loading-projects');
 
     if (!projectContainer || !modalsContainer) return;
-
-    // CREDENCIALES
-    const supabaseUrl = 'https://imgrqwokfavvadmhcxhg.supabase.co';
-    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltZ3Jxd29rZmF2dmFkbWhjeGhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI4MzQxNzMsImV4cCI6MjA5ODQxMDE3M30.u5SgadZoEHL1l1-EiNPP-rp6uRQ8a0Kmx2yL84AfIbo';
-    const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
     const techColors = {
         'fa-html5': '#e34f26', 'fa-css3-alt': '#1572b6', 'fa-js': '#f7df1e',
@@ -302,13 +257,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     try {
-        const { data: proyectos, error } = await supabaseClient
-            .from('proyectos')
-            .select('*')
-            .order('orden', { ascending: true });
-
-        if (error) throw error;
-        if (loadingEl) loadingEl.style.display = 'none';
+        const proyectos = [...window.portfolioProjects].sort((a, b) => a.orden - b.orden);
 
         let cardsHTML = '';
         let modalsHTML = '';
@@ -466,6 +415,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         reveals.forEach(r => revealObserver.observe(r));
 
     } catch (err) {
-        console.error("Error:", err);
+        console.error("No se pudieron mostrar los proyectos:", err);
+        projectContainer.innerHTML = '<p class="text-center">No se pudieron mostrar los proyectos. Intenta recargar la página.</p>';
     }
 });

@@ -256,7 +256,6 @@ section {
 .skill-card.hover-php:hover i, .project-tech i.fa-php:hover { color: #777bb4; }
 .project-tech i.fa-cloud:hover { color: #0ea5e9; }
 .skill-card.hover-react:hover i,.project-tech i.fa-react:hover { color: #61dafb; }
-.project-tech i.fa-database:hover[title="Supabase"] { color: #3ecf8e; }
 .project-tech i.fa-file-pdf:hover { color: #f40f02; }
 
 /* PROYECTOS */
