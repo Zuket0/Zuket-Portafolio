@@ -31,6 +31,8 @@ El portafolio detalla soluciones arquitectónicas de diferentes sectores:
 * **JC Metal Soluciones:** Catálogo de repuestos y componentes con búsqueda, fichas de productos y cotización por WhatsApp, desarrollado con PHP y MySQL.
 * **iBusiness MTM & IAAUTOS:** Plataformas corporativas en Python para reportes técnicos e inspecciones vehiculares.
 
+* **PDA Inventario:** Aplicación Android en Java para PDA, con conteo por lotes, persistencia local, consultas a SQL Server, reportes PDF/CSV y actualización opcional del APK.
+
 ## Contacto
 
 Si deseas conversar sobre desarrollo de software o propuestas de colaboración, puedes contactarme directamente a través del formulario integrado en el portafolio.
@@ -74,6 +76,8 @@ Ejemplo de objeto para incorporar a la lista (separa los objetos con comas):
     "orden": 9
 }
 ```
+
+`formato_imagen: "vertical"` es opcional y muestra completa la captura en la tarjeta de una aplicación móvil.
 
 `img_galeria`, `tecnologias` y `caracteristicas` pueden ser listas vacías.
 `link_demo` y `link_repo` pueden ser cadenas vacías para ocultar sus botones.

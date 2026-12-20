@@ -702,3 +702,7 @@ section {
         text-align: left; 
     }
 }
+/* Capturas verticales de aplicaciones móviles, sin recortar su contenido. */
+.project-img-portrait img {
+    object-fit: contain;
+}

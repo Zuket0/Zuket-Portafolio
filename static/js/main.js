@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="col-md-6 col-lg-4 reveal ${delayClass} project-item" data-category="${proj.categoria}">
                     <div class="project-card" data-bs-toggle="modal" data-bs-target="#modal-${proj.id}" style="cursor: pointer;">
                         <span class="project-badge badge-${proj.categoria}">${badgeText}</span>
-                        <div class="project-img"><img src="${proj.img_principal}" alt="${proj.titulo}"></div>
+                        <div class="project-img${proj.formato_imagen === 'vertical' ? ' project-img-portrait' : ''}"><img src="${proj.img_principal}" alt="${proj.titulo}"></div>
                         <div class="project-content">
                             <h3>${proj.titulo}</h3>
                             <p>${proj.descripcion.length > 100 ? proj.descripcion.substring(0, 100) + '...' : proj.descripcion}</p> 

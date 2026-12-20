@@ -388,5 +388,58 @@ window.portfolioProjects = [
         "link_demo": "https://jcmetalsoluciones.com/",
         "link_repo": "",
         "orden": 9
+    },
+    {
+        "id": "pda-inventario",
+        "titulo": "PDA Inventario",
+        "subtitulo": "Conteo y Consulta de Inventario en Planta | Aplicación Android para PDA · Java + SQL Server",
+        "categoria": "movil",
+        "descripcion": "Aplicación Android diseñada para agilizar el inventario en planta mediante un PDA con lector de códigos. Permite registrar productos en una cola de conteo, acumular cantidades y desglosarlas por lote, manteniendo el progreso en la memoria del dispositivo para continuar tras cerrar la aplicación o apagar el equipo. Integra consultas a SQL Server, exportación de reportes y actualizaciones opcionales del APK.",
+        "tecnologias": [
+            "fa-brands fa-android",
+            "fa-brands fa-java",
+            "fa-solid fa-database"
+        ],
+        "caracteristicas": [
+            {
+                "icono": "fa-solid fa-barcode",
+                "titulo": "Escaneo y Conteo por Lotes",
+                "texto": "Registro por escaneo o ingreso manual, con cantidades acumuladas por producto y detalle independiente de cada lote."
+            },
+            {
+                "icono": "fa-solid fa-floppy-disk",
+                "titulo": "Recuperación del Inventario",
+                "texto": "Persistencia local del conteo para retomarlo después de cerrar la aplicación, apagar el PDA o interrumpir la sesión."
+            },
+            {
+                "icono": "fa-solid fa-database",
+                "titulo": "Consulta a SQL Server",
+                "texto": "Consulta de referencias, stock por almacén, peso, vida útil, lote y fechas de producción y vencimiento."
+            },
+            {
+                "icono": "fa-solid fa-file-export",
+                "titulo": "Reportes PDF y CSV",
+                "texto": "Exportación del inventario a PDF para imprimir y a CSV para compartir o enviar por correo."
+            },
+            {
+                "icono": "fa-solid fa-download",
+                "titulo": "Actualizaciones Opcionales",
+                "texto": "Comprobación de versiones al iniciar, aviso de una nueva versión en la nube y descarga con progreso. Permite posponer la actualización y continuar trabajando."
+            }
+        ],
+        "img_principal": "/static/res/PDAInventario/Conteo.png",
+        "formato_imagen": "vertical",
+        "img_galeria": [
+            "/static/res/PDAInventario/Conteo.png",
+            "/static/res/PDAInventario/Lotes.png",
+            "/static/res/PDAInventario/Consulta.png",
+            "/static/res/PDAInventario/Vencimiento.png",
+            "/static/res/PDAInventario/Inicio.png",
+            "/static/res/PDAInventario/Actualizacion.png",
+            "/static/res/PDAInventario/Descarga.png"
+        ],
+        "link_demo": "",
+        "link_repo": "",
+        "orden": 10
     }
 ];
